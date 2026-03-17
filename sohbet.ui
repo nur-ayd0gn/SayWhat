@@ -1,0 +1,584 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>853</width>
+    <height>851</height>
+   </rect>
+  </property>
+  <property name="windowTitle">
+   <string>SayWhat</string>
+  </property>
+  <property name="windowIcon">
+   <iconset resource="icons.qrc">
+    <normaloff>:/logo/logo.jpg</normaloff>:/logo/logo.jpg</iconset>
+  </property>
+  <property name="layoutDirection">
+   <enum>Qt::LeftToRight</enum>
+  </property>
+  <property name="styleSheet">
+   <string notr="true">background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(200, 230, 255, 1), stop:1 rgba(240, 210, 255, 1)); /* Çok açık </string>
+  </property>
+  <widget class="QWidget" name="centralwidget">
+   <widget class="QLabel" name="label_kullaniciadi">
+    <property name="geometry">
+     <rect>
+      <x>20</x>
+      <y>25</y>
+      <width>191</width>
+      <height>31</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QLabel {
+    background-color: transparent;         /* GroupBox arka planı görünsün */
+    color: #D946EF;                        /* Mor-pembe uyumlu yazı rengi */
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 4px;
+}
+</string>
+    </property>
+    <property name="text">
+     <string>TextLabel</string>
+    </property>
+   </widget>
+   <widget class="QDateEdit" name="dateEdit_tarih">
+    <property name="enabled">
+     <bool>false</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>640</x>
+      <y>20</y>
+      <width>191</width>
+      <height>41</height>
+     </rect>
+    </property>
+    <property name="focusPolicy">
+     <enum>Qt::NoFocus</enum>
+    </property>
+    <property name="contextMenuPolicy">
+     <enum>Qt::DefaultContextMenu</enum>
+    </property>
+    <property name="layoutDirection">
+     <enum>Qt::LeftToRight</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QDateEdit#dateEdit_tarih {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(150, 200, 255, 1), stop:1 rgba(200, 150, 255, 1));
+    color: #ffffff;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 15px;
+    padding: 8px 12px;
+    border: 2px solid #A855F7;
+    border-radius: 6px;
+    text-align: center;
+}
+
+QDateEdit#dateEdit_tarih:focus {
+    border: 2px solid #D946EF;
+    outline: none;
+}
+
+QDateEdit#dateEdit_tarih::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
+    width: 24px;
+    border-left: 1px solid #A855F7;
+    background-color: rgba(200, 150, 255, 0.3);
+    border-top-right-radius: 6px;
+    border-bottom-right-radius: 6px;
+}
+
+QDateEdit#dateEdit_tarih::up-button, QDateEdit#dateEdit_tarih::down-button {
+    width: 0px; /* Ok tuşlarını kaldır */
+    height: 0px;
+    border: none;
+}
+</string>
+    </property>
+    <property name="alignment">
+     <set>Qt::AlignCenter</set>
+    </property>
+   </widget>
+   <widget class="QGroupBox" name="groupBox_anasohbet">
+    <property name="geometry">
+     <rect>
+      <x>190</x>
+      <y>70</y>
+      <width>561</width>
+      <height>711</height>
+     </rect>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QGroupBox#groupBox_anasohbet {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(180, 210, 255, 1), stop:1 rgba(230, 170, 255, 1)); /* Açık mavi-mor geçişi */
+    border: 2px solid rgba(180, 150, 255, 0.6); /* Daha açık mor kenarlık */
+    border-radius: 15px;
+    color: white;
+    padding: 12px;
+    font-size: 16px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    box-shadow: 0px 4px 20px rgba(200, 175, 255, 0.3); /* Hafif gölge ekledim */
+}
+
+QGroupBox#groupBox_anasohbet:title {
+    color: #FFFFFF; /* Başlık yazısı beyaz */
+    font-size: 18px;
+    font-weight: bold;
+}
+
+QGroupBox#groupBox_anasohbet:hover {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(200, 230, 255, 1), stop:1 rgba(240, 200, 255, 1)); /* Hover durumunda daha parlak renk */
+    box-shadow: 0px 4px 20px rgba(200, 175, 255, 0.4); /* Hover'da hafif gölge artar */
+}
+</string>
+    </property>
+    <property name="title">
+     <string/>
+    </property>
+    <widget class="QPushButton" name="pushButton_close">
+     <property name="geometry">
+      <rect>
+       <x>520</x>
+       <y>10</y>
+       <width>30</width>
+       <height>30</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton#pushButton_close {
+                background-color: transparent;
+                border: none;
+                color: #D946EF;
+                font-size: 20px;
+                font-weight: bold;
+            }
+            QPushButton#pushButton_close:hover {
+                color: #A855F7;
+            }</string>
+     </property>
+     <property name="text">
+      <string>✕</string>
+     </property>
+    </widget>
+    <widget class="QLabel" name="label_sohbetkisi">
+     <property name="geometry">
+      <rect>
+       <x>200</x>
+       <y>20</y>
+       <width>131</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLabel {
+    background-color: transparent;         /* GroupBox arka planı görünsün */
+    color: #D946EF;                        /* Mor-pembe uyumlu yazı rengi */
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    font-weight: 600;
+    padding: 4px;
+}
+</string>
+     </property>
+     <property name="text">
+      <string>TextLabel</string>
+     </property>
+     <property name="alignment">
+      <set>Qt::AlignCenter</set>
+     </property>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_alinan">
+     <property name="geometry">
+      <rect>
+       <x>10</x>
+       <y>100</y>
+       <width>241</width>
+       <height>161</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">border-radius:20px;</string>
+     </property>
+     <property name="title">
+      <string/>
+     </property>
+     <widget class="QComboBox" name="comboBox_dil">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>110</y>
+        <width>141</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QComboBox#comboBox_dil {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(120, 170, 255, 1), stop:1 rgba(190, 100, 255, 1)); /* Mavi-mor geçişi */
+    border: 2px solid rgba(120, 100, 255, 1); /* Koyu mor kenarlık */
+    border-radius: 12px;
+    color: white;
+    padding: 5px 9px;
+    font-size: 14px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    min-height: 20px; /* Yükseklik ayarlandı */
+}
+
+QComboBox#comboBox_gonderceviri:focus {
+    border: 2px solid #D946EF; /* Odaklanınca kenarlık rengi değişir */
+    outline: none;
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4); /* Hafif gölge ekledim */
+}
+
+QComboBox#comboBox_dil:hover {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(140, 190, 255, 1), stop:1 rgba(210, 130, 255, 1)); /* Hover'da daha parlak renk */
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4);
+}
+
+/* Dropdown kısmı */
+
+
+/* Dropdown öğeleri */
+QComboBox#comboBox_dil QAbstractItemView {
+    background-color: rgba(255, 255, 255, 0.1); /* Açılır liste arka planı */
+    color: white;
+    selection-background-color: rgba(100, 150, 255, 0.3); /* Seçili öğe rengi */
+    border: none;
+}
+</string>
+      </property>
+      <item>
+       <property name="text">
+        <string>Dil Seçin</string>
+       </property>
+      </item>
+     </widget>
+     <widget class="QPushButton" name="pushButton_sec">
+      <property name="geometry">
+       <rect>
+        <x>170</x>
+        <y>110</y>
+        <width>61</width>
+        <height>41</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QPushButton#pushButton_sec {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(100, 150, 255, 1), stop:1 rgba(180, 80, 255, 1));
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    padding: 8px 12px;
+    font-size: 13px;
+    transition: background-color 0.3s, box-shadow 0.3s; /* Opaklık geçişini kaldırdım */
+}
+
+QPushButton#pushButton_sec:hover {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(100, 150, 255, 0.9), stop:1 rgba(180, 80, 255, 0.4)); /* Opaklığı buradan düşür */
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4);
+}
+
+QPushButton#pushButton_sec:focus {
+    border: 2px solid #D946EF;
+}
+</string>
+      </property>
+      <property name="text">
+       <string>ÇEVİR</string>
+      </property>
+     </widget>
+     <widget class="QTextEdit" name="textEdit_alinan">
+      <property name="geometry">
+       <rect>
+        <x>10</x>
+        <y>10</y>
+        <width>221</width>
+        <height>87</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTextEdit {
+    background-color: rgba(204, 255, 255, 0.5); /* Çok açık buz mavisi arka plan */
+    border: 2px solid rgba(180, 220, 255, 0.8); /* Hafif morumsu koyu kenarlık */
+    border-radius: 12px;
+    color: #333; /* Yazı rengi koyu gri */
+    padding: 10px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+QTextEdit:focus {
+    background-color: rgba(204, 255, 255, 0.7); /* Fokuslandığında arka plan biraz daha parlak */
+    border: 2px solid rgba(100, 150, 255, 1); /* Fokuslandığında kenarlık rengi değişir */
+}
+
+QTextEdit::placeholder {
+    color: rgba(100, 100, 100, 0.7); /* Placeholder (yer tutucu) rengi daha açık gri */
+}
+</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QGroupBox" name="groupBox_gonderilen">
+     <property name="geometry">
+      <rect>
+       <x>300</x>
+       <y>100</y>
+       <width>251</width>
+       <height>131</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">border-radius:20px;</string>
+     </property>
+     <property name="title">
+      <string/>
+     </property>
+     <widget class="QTextEdit" name="textEdit_gonderilen">
+      <property name="geometry">
+       <rect>
+        <x>20</x>
+        <y>20</y>
+        <width>211</width>
+        <height>91</height>
+       </rect>
+      </property>
+      <property name="styleSheet">
+       <string notr="true">QTextEdit {
+    background-color: rgba(204, 255, 255, 0.5); /* Çok açık buz mavisi arka plan */
+    border: 2px solid rgba(180, 220, 255, 0.8); /* Hafif morumsu koyu kenarlık */
+    border-radius: 12px;
+    color: #333; /* Yazı rengi koyu gri */
+    padding: 10px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    font-size: 16px;
+    transition: background-color 0.3s, border-color 0.3s;
+}
+
+QTextEdit:focus {
+    background-color: rgba(204, 255, 255, 0.7); /* Fokuslandığında arka plan biraz daha parlak */
+    border: 2px solid rgba(100, 150, 255, 1); /* Fokuslandığında kenarlık rengi değişir */
+}
+
+QTextEdit::placeholder {
+    color: rgba(100, 100, 100, 0.7); /* Placeholder (yer tutucu) rengi daha açık gri */
+}
+</string>
+      </property>
+     </widget>
+    </widget>
+    <widget class="QLineEdit" name="lineEdit_mesajyazmak">
+     <property name="geometry">
+      <rect>
+       <x>110</x>
+       <y>560</y>
+       <width>271</width>
+       <height>60</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QLineEdit#lineEdit_mesajyazmak {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(180, 210, 255, 1), stop:1 rgba(220, 140, 255, 1)); /* Daha açık renkler */
+    border: 2px solid rgba(100, 60, 255, 1); /* Koyu kenarlık */
+    border-radius: 12px;
+    color: black;
+    padding: 8px 12px;
+    font-size: 16px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    min-height: 40px; /* Yazı yazılabilir alana uygun yükseklik */
+    placeholder-color: rgba(255, 255, 255, 0.7); /* Placeholder rengi */
+}
+
+QLineEdit#lineEdit_mesajyazmak:focus {
+    border: 2px solid #D946EF; /* Odaklanınca kenarlık rengi değişir */
+    outline: none;
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4); /* Hafif gölge ekledim */
+}
+
+QLineEdit#lineEdit_mesajyazmak:hover {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(190, 220, 255, 1), stop:1 rgba(240, 160, 255, 1)); /* Hover'da daha parlak renk */
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4);
+}
+</string>
+     </property>
+     <property name="text">
+      <string/>
+     </property>
+    </widget>
+    <widget class="QPushButton" name="pushButton_gonder">
+     <property name="geometry">
+      <rect>
+       <x>390</x>
+       <y>570</y>
+       <width>111</width>
+       <height>41</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QPushButton#pushButton_gonder {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(100, 150, 255, 1), stop:1 rgba(180, 80, 255, 1));
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    padding: 8px 12px;
+    font-size: 15px;
+    transition: background-color 0.3s, box-shadow 0.3s; /* Opaklık geçişini kaldırdım */
+}
+
+QPushButton#pushButton_gonder:hover {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(100, 150, 255, 0.9), stop:1 rgba(180, 80, 255, 0.4)); /* Opaklığı buradan düşür */
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4);
+}
+
+QPushButton#pushButton_gonder:focus {
+    border: 2px solid #D946EF;
+}
+</string>
+     </property>
+     <property name="text">
+      <string>GÖNDER</string>
+     </property>
+    </widget>
+    <widget class="QComboBox" name="comboBox_gonderceviri">
+     <property name="geometry">
+      <rect>
+       <x>110</x>
+       <y>630</y>
+       <width>181</width>
+       <height>51</height>
+      </rect>
+     </property>
+     <property name="styleSheet">
+      <string notr="true">QComboBox#comboBox_gonderceviri {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(120, 170, 255, 1), stop:1 rgba(190, 100, 255, 1)); /* Mavi-mor geçişi */
+    border: 2px solid rgba(120, 100, 255, 1); /* Koyu mor kenarlık */
+    border-radius: 12px;
+    color: white;
+    padding: 5px 9px;
+    font-size: 14px;
+    font-family: 'Poppins', 'Segoe UI', sans-serif;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    min-height: 20px; /* Yükseklik ayarlandı */
+}
+
+QComboBox#comboBox_gonderceviri:focus {
+    border: 2px solid #D946EF; /* Odaklanınca kenarlık rengi değişir */
+    outline: none;
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4); /* Hafif gölge ekledim */
+}
+
+QComboBox#comboBox_gonderceviri:hover {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(140, 190, 255, 1), stop:1 rgba(210, 130, 255, 1)); /* Hover'da daha parlak renk */
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4);
+}
+
+/* Dropdown kısmı */
+
+
+/* Dropdown öğeleri */
+QComboBox#comboBox_gonderceviri QAbstractItemView {
+    background-color: rgba(255, 255, 255, 0.1); /* Açılır liste arka planı */
+    color: white;
+    selection-background-color: rgba(100, 150, 255, 0.3); /* Seçili öğe rengi */
+    border: none;
+}
+</string>
+     </property>
+     <item>
+      <property name="text">
+       <string>Dil Seçin</string>
+      </property>
+     </item>
+    </widget>
+   </widget>
+   <widget class="QListWidget" name="listWidget_kullanicilar">
+    <property name="enabled">
+     <bool>true</bool>
+    </property>
+    <property name="geometry">
+     <rect>
+      <x>0</x>
+      <y>70</y>
+      <width>181</width>
+      <height>711</height>
+     </rect>
+    </property>
+    <property name="focusPolicy">
+     <enum>Qt::NoFocus</enum>
+    </property>
+    <property name="styleSheet">
+     <string notr="true">QListWidget#listWidget_kullanicilar {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(100, 150, 255, 1), stop:1 rgba(180, 80, 255, 1));
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    border-radius: 12px;
+    color: white;
+    padding: 8px;
+    font-size: 15px;
+}
+
+QListWidget#listWidget_kullanicilar::item {
+    background-color: transparent;
+    border: none;
+    padding: 8px 12px;
+    margin-bottom: 4px;
+    border-radius: 8px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+}
+
+QListWidget#listWidget_kullanicilar::item:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+QListWidget#listWidget_kullanicilar::item:selected {
+    background: qlineargradient(spread:pad, x1:0, y1:0, x2:1, y2:1, 
+                                stop:0 rgba(165, 140, 255, 1), stop:1 rgba(200, 175, 255, 1));
+    color: #ffffff;
+    border-left: 4px solid #FFFFFF;
+    box-shadow: 0px 4px 15px rgba(200, 175, 255, 0.4);
+}
+</string>
+    </property>
+   </widget>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <property name="geometry">
+    <rect>
+     <x>0</x>
+     <y>0</y>
+     <width>853</width>
+     <height>26</height>
+    </rect>
+   </property>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+ </widget>
+ <resources>
+  <include location="icons.qrc"/>
+ </resources>
+ <connections/>
+</ui>
